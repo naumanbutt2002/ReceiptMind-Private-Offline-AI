@@ -6,11 +6,33 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Setup
 
 1. Install Flutter 3.47+ (stable) and the Android SDK. Xcode is only needed for iOS work.
-2. Clone the repo and fetch dependencies:
+2. Fork the repo on GitHub and untick **Copy the `main` branch only**, so your fork also gets `dev`. Then clone your
+   fork, replacing `<you>` with your username:
    ```bash
+   git clone https://github.com/<you>/ReceiptMind-Private-Offline-AI.git
+   cd ReceiptMind-Private-Offline-AI
+   git remote add upstream https://github.com/naumanbutt2002/ReceiptMind-Private-Offline-AI.git
+   git fetch upstream
    flutter pub get
    ```
 3. Run the app on an emulator or phone with `flutter run`.
+
+## Branches
+
+- `dev` is where work comes together. **Branch from `dev` and open your pull request into `dev`.**
+- `main` is the released state. It only receives merges from `dev`, so please don't open pull requests into it.
+
+```bash
+git fetch upstream
+git switch -c feat/copy-recognised-text --no-track upstream/dev   # feat/…, fix/… or docs/…
+# …commit your work…
+git push -u origin feat/copy-recognised-text
+```
+
+GitHub suggests `main` as the base when you open the pull request: change it to `dev`. If `dev` has moved on in the
+meantime, run `git fetch upstream` and `git merge upstream/dev` on your branch.
+
+Want to work on an issue? Comment on it first and wait until it's assigned to you, so two people don't do the same work.
 
 ## Project layout
 
@@ -42,7 +64,9 @@ dart run build_runner build
 ## Commits and pull requests
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/): `feat(parser): detect German VAT lines`.
-- Keep a pull request focused on one change and include tests.
+- Open the pull request into `dev`, keep it focused on one change and include tests.
+- Please don't add dependencies, permissions or network code without discussing it in an issue first. The app is
+  offline by design.
 - Describe what you tested. For UI changes, add a screenshot in light and dark mode.
 
 ## Adding receipt fixtures
